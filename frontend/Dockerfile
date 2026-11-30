@@ -1,3 +1,4 @@
+#build multi-étapes pour optimiser les performances
 # Étape 1 : Build de l'application Angular
 FROM node:18-alpine AS builder
 

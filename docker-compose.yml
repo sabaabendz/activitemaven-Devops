@@ -50,11 +50,14 @@ services:
       - app-network
 
 # Volume persistant pour la base de données
+# pour éviter toute perte de données en cas d'arrêt ou de suppression du conteneur
 volumes:
   db_data:
     driver: local
 
 # Réseau Docker dédié
+# les conteneurs se parlent directement par leurs noms de service (db, backend)
+# au lieu d'adresses IP fixes
 networks:
   app-network:
     driver: bridge
