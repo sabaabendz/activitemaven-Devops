@@ -13,13 +13,14 @@ import java.util.List;
 @RequiredArgsConstructor
 @Transactional
 public class ClientServiceImpl implements IClientServices {
+    private static final String NOT_FOUND = "Client not found with id: ";
     private final IClientRepository repository;
 
     @Override
     @Transactional(readOnly = true)
     public Client getById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Client not found with id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException(NOT_FOUND + id));
     }
 
     @Override
@@ -33,7 +34,7 @@ public class ClientServiceImpl implements IClientServices {
             throw new IllegalArgumentException("An id is required to update a Client.");
         }
         if (!repository.existsById(entity.getIdClient())) {
-            throw new EntityNotFoundException("Client not found with id: " + entity.getIdClient());
+            throw new EntityNotFoundException(NOT_FOUND + entity.getIdClient());
         }
         return repository.save(entity);
     }
@@ -41,7 +42,7 @@ public class ClientServiceImpl implements IClientServices {
     @Override
     public void deleteById(Long id) {
         if (!repository.existsById(id)) {
-            throw new EntityNotFoundException("Client not found with id: " + id);
+            throw new EntityNotFoundException(NOT_FOUND + id);
         }
         repository.deleteById(id);
     }

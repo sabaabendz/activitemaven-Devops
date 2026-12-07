@@ -13,13 +13,14 @@ import java.util.List;
 @RequiredArgsConstructor
 @Transactional
 public class EquipementServiceImpl implements IEquipementServices {
+    private static final String NOT_FOUND = "Equipement not found with id: ";
     private final IEquipementRepository repository;
 
     @Override
     @Transactional(readOnly = true)
     public Equipement getById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Equipement not found with id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException(NOT_FOUND + id));
     }
 
     @Override
@@ -33,7 +34,7 @@ public class EquipementServiceImpl implements IEquipementServices {
             throw new IllegalArgumentException("An id is required to update a Equipement.");
         }
         if (!repository.existsById(entity.getIdEquipement())) {
-            throw new EntityNotFoundException("Equipement not found with id: " + entity.getIdEquipement());
+            throw new EntityNotFoundException(NOT_FOUND + entity.getIdEquipement());
         }
         return repository.save(entity);
     }
@@ -41,7 +42,7 @@ public class EquipementServiceImpl implements IEquipementServices {
     @Override
     public void deleteById(Long id) {
         if (!repository.existsById(id)) {
-            throw new EntityNotFoundException("Equipement not found with id: " + id);
+            throw new EntityNotFoundException(NOT_FOUND + id);
         }
         repository.deleteById(id);
     }

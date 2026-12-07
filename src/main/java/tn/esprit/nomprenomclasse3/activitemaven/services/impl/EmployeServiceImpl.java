@@ -13,13 +13,14 @@ import java.util.List;
 @RequiredArgsConstructor
 @Transactional
 public class EmployeServiceImpl implements IEmployeServices {
+    private static final String NOT_FOUND = "Employe not found with id: ";
     private final IEmployeRepository repository;
 
     @Override
     @Transactional(readOnly = true)
     public Employe getById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Employe not found with id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException(NOT_FOUND + id));
     }
 
     @Override
@@ -33,7 +34,7 @@ public class EmployeServiceImpl implements IEmployeServices {
             throw new IllegalArgumentException("An id is required to update a Employe.");
         }
         if (!repository.existsById(entity.getIdEmploye())) {
-            throw new EntityNotFoundException("Employe not found with id: " + entity.getIdEmploye());
+            throw new EntityNotFoundException(NOT_FOUND + entity.getIdEmploye());
         }
         return repository.save(entity);
     }
@@ -41,7 +42,7 @@ public class EmployeServiceImpl implements IEmployeServices {
     @Override
     public void deleteById(Long id) {
         if (!repository.existsById(id)) {
-            throw new EntityNotFoundException("Employe not found with id: " + id);
+            throw new EntityNotFoundException(NOT_FOUND + id);
         }
         repository.deleteById(id);
     }

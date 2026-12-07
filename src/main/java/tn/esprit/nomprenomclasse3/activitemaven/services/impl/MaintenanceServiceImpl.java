@@ -13,13 +13,14 @@ import java.util.List;
 @RequiredArgsConstructor
 @Transactional
 public class MaintenanceServiceImpl implements IMaintenanceServices {
+    private static final String NOT_FOUND = "Maintenance not found with id: ";
     private final IMaintenanceRepository repository;
 
     @Override
     @Transactional(readOnly = true)
     public Maintenance getById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Maintenance not found with id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException(NOT_FOUND + id));
     }
 
     @Override
@@ -33,7 +34,7 @@ public class MaintenanceServiceImpl implements IMaintenanceServices {
             throw new IllegalArgumentException("An id is required to update a Maintenance.");
         }
         if (!repository.existsById(entity.getIdMaintenance())) {
-            throw new EntityNotFoundException("Maintenance not found with id: " + entity.getIdMaintenance());
+            throw new EntityNotFoundException(NOT_FOUND + entity.getIdMaintenance());
         }
         return repository.save(entity);
     }
@@ -41,7 +42,7 @@ public class MaintenanceServiceImpl implements IMaintenanceServices {
     @Override
     public void deleteById(Long id) {
         if (!repository.existsById(id)) {
-            throw new EntityNotFoundException("Maintenance not found with id: " + id);
+            throw new EntityNotFoundException(NOT_FOUND + id);
         }
         repository.deleteById(id);
     }

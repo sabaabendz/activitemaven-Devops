@@ -13,13 +13,14 @@ import java.util.List;
 @RequiredArgsConstructor
 @Transactional
 public class ContratServiceImpl implements IContratServices {
+    private static final String NOT_FOUND = "Contrat not found with id: ";
     private final IContratRepository repository;
 
     @Override
     @Transactional(readOnly = true)
     public Contrat getById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Contrat not found with id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException(NOT_FOUND + id));
     }
 
     @Override
@@ -33,7 +34,7 @@ public class ContratServiceImpl implements IContratServices {
             throw new IllegalArgumentException("An id is required to update a Contrat.");
         }
         if (!repository.existsById(entity.getIdContrat())) {
-            throw new EntityNotFoundException("Contrat not found with id: " + entity.getIdContrat());
+            throw new EntityNotFoundException(NOT_FOUND + entity.getIdContrat());
         }
         return repository.save(entity);
     }
@@ -41,7 +42,7 @@ public class ContratServiceImpl implements IContratServices {
     @Override
     public void deleteById(Long id) {
         if (!repository.existsById(id)) {
-            throw new EntityNotFoundException("Contrat not found with id: " + id);
+            throw new EntityNotFoundException(NOT_FOUND + id);
         }
         repository.deleteById(id);
     }

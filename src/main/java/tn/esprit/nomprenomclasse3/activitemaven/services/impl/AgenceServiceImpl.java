@@ -13,13 +13,14 @@ import java.util.List;
 @RequiredArgsConstructor
 @Transactional
 public class AgenceServiceImpl implements IAgenceServices {
+    private static final String NOT_FOUND = "Agence not found with id: ";
     private final IAgenceRepository repository;
 
     @Override
     @Transactional(readOnly = true)
     public Agence getById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Agence not found with id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException(NOT_FOUND + id));
     }
 
     @Override
@@ -33,7 +34,7 @@ public class AgenceServiceImpl implements IAgenceServices {
             throw new IllegalArgumentException("An id is required to update a Agence.");
         }
         if (!repository.existsById(entity.getIdAgence())) {
-            throw new EntityNotFoundException("Agence not found with id: " + entity.getIdAgence());
+            throw new EntityNotFoundException(NOT_FOUND  + entity.getIdAgence());
         }
         return repository.save(entity);
     }
@@ -41,7 +42,7 @@ public class AgenceServiceImpl implements IAgenceServices {
     @Override
     public void deleteById(Long id) {
         if (!repository.existsById(id)) {
-            throw new EntityNotFoundException("Agence not found with id: " + id);
+            throw new EntityNotFoundException(NOT_FOUND  + id);
         }
         repository.deleteById(id);
     }

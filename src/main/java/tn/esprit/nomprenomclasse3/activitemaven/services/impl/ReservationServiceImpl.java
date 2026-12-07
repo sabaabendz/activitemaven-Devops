@@ -13,13 +13,14 @@ import java.util.List;
 @RequiredArgsConstructor
 @Transactional
 public class ReservationServiceImpl implements IReservationServices {
+    private static final String NOT_FOUND = "Reservation not found with id: ";
     private final IReservationRepository repository;
 
     @Override
     @Transactional(readOnly = true)
     public Reservation getById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Reservation not found with id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException(NOT_FOUND + id));
     }
 
     @Override
@@ -33,7 +34,7 @@ public class ReservationServiceImpl implements IReservationServices {
             throw new IllegalArgumentException("An id is required to update a Reservation.");
         }
         if (!repository.existsById(entity.getIdReservation())) {
-            throw new EntityNotFoundException("Reservation not found with id: " + entity.getIdReservation());
+            throw new EntityNotFoundException(NOT_FOUND + entity.getIdReservation());
         }
         return repository.save(entity);
     }
@@ -41,7 +42,7 @@ public class ReservationServiceImpl implements IReservationServices {
     @Override
     public void deleteById(Long id) {
         if (!repository.existsById(id)) {
-            throw new EntityNotFoundException("Reservation not found with id: " + id);
+            throw new EntityNotFoundException(NOT_FOUND + id);
         }
         repository.deleteById(id);
     }

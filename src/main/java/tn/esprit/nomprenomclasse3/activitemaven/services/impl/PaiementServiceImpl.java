@@ -13,13 +13,14 @@ import java.util.List;
 @RequiredArgsConstructor
 @Transactional
 public class PaiementServiceImpl implements IPaiementServices {
+    private static final String NOT_FOUND = "Paiement not found with id: ";
     private final IPaiementRepository repository;
 
     @Override
     @Transactional(readOnly = true)
     public Paiement getById(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Paiement not found with id: " + id));
+                .orElseThrow(() -> new EntityNotFoundException(NOT_FOUND + id));
     }
 
     @Override
@@ -33,7 +34,7 @@ public class PaiementServiceImpl implements IPaiementServices {
             throw new IllegalArgumentException("An id is required to update a Paiement.");
         }
         if (!repository.existsById(entity.getIdPaiement())) {
-            throw new EntityNotFoundException("Paiement not found with id: " + entity.getIdPaiement());
+            throw new EntityNotFoundException(NOT_FOUND + entity.getIdPaiement());
         }
         return repository.save(entity);
     }
@@ -41,7 +42,7 @@ public class PaiementServiceImpl implements IPaiementServices {
     @Override
     public void deleteById(Long id) {
         if (!repository.existsById(id)) {
-            throw new EntityNotFoundException("Paiement not found with id: " + id);
+            throw new EntityNotFoundException(NOT_FOUND + id);
         }
         repository.deleteById(id);
     }
