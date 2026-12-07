@@ -9,7 +9,7 @@ import tn.esprit.nomprenomclasse3.activitemaven.repository.IEtudiantRepository;
 import java.util.*;
 
 @RestController
-@CrossOrigin(origins = {"http://192.168.33.10", "http://localhost"})
+@CrossOrigin(origins = "${app.cors.allowed-origins:http://localhost}")
 public class HomeController {
 
     @Autowired
